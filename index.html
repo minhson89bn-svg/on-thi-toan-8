@@ -257,7 +257,7 @@
   }
 
   async function loadQuestions() {
-    const range = encodeURIComponent(`${SHEET_NAME}!A2:J150`);
+    const range = encodeURIComponent(`${SHEET_NAME}!A2:J1500`);
     const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${range}?key=${API_KEY}`;
     try {
       const res = await fetch(url);
