@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Thi Cuối Kỳ Toán 8</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .header {
+      background: #2563eb;
+      color: white;
+      padding: 16px 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+    }
+    .header h1 { font-size: 1.15rem; }
+    .student-tag { font-size: 0.85rem; opacity: 0.92; margin-top: 2px; }
+    .timer {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .login-box { text-align: center; padding: 10px 0; }
+    .login-box h2 { font-size: 1.3rem; margin-bottom: 8px; color: #0f172a; }
+    .login-box p { color: #64748b; font-size: 0.95rem; margin-bottom: 20px; }
+    .input-group { text-align: left; max-width: 400px; margin: 0 auto 14px; }
+    .input-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .input-group input:focus { border-color: #2563eb; }
+    .error-msg { color: #dc2626; font-size: 0.9rem; margin-bottom: 12px; display: none; }
+    .start-btn, .retry-btn {
+      width: 100%;
+      max-width: 400px;
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .start-btn:hover, .retry-btn:hover { background: #1d4ed8; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: #64748b; margin-bottom: 12px; }
+    .badge { background: #dbeafe; color: #1d4ed8; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+    .badge-retry { background: #fef3c7; color: #b45309; }
+    .question-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .option-btn:hover:not(:disabled) { border-color: #3b82f6; background: #eff6ff; }
+    .option-btn.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; font-weight: 600; }
+    .option-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .feedback { margin-top: 18px; padding: 14px 16px; border-radius: 10px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #dcfce7; border-left: 4px solid #16a34a; }
+    .feedback.err { background: #fef2f2; border-left: 4px solid #dc2626; }
+    .next-btn {
+      margin-top: 16px;
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+    .next-btn.show { display: block; }
+    .status { text-align: center; padding: 30px 10px; color: #475569; }
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 6px solid #2563eb;
+      margin: 16px auto;
+    }
+    .score-number { font-size: 2.2rem; font-weight: 800; color: #1d4ed8; line-height: 1; }
+    .score-label { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .summary-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .summary-item b { display: block; font-size: 1.2rem; color: #0f172a; }
+    .summary-item span { font-size: 0.8rem; color: #64748b; }
+    .review-list { text-align: left; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 16px; }
+    .review-item {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      border-left: 4px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .review-item.ok { border-left-color: #16a34a; background: #f0fdf4; }
+    .review-item.err { border-left-color: #dc2626; background: #fef2f2; }
+    sup { font-size: 0.72em; line-height: 0; vertical-align: super; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Ôn Thi Cuối Kỳ Toán 8</h1>
+      <div class="student-tag" id="student-tag">Chưa đăng nhập</div>
+    </div>
+    <div class="timer" id="timer">00:00</div>
+  </div>
+
+  <!-- Màn hình đăng nhập -->
+  <div class="card" id="login-card">
+    <div class="login-box">
+      <h2>Đăng nhập vào bài ôn tập</h2>
+      <p>Mỗi đề gồm <b>20 câu hỏi ngẫu nhiên</b>. Vui lòng điền họ tên để bắt đầu!</p>
+      <div class="input-group">
+        <label for="student-name">Họ và tên *</label>
+        <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Minh Sơn">
+      </div>
+      <div class="input-group">
+        <label for="student-class">Lớp (không bắt buộc)</label>
+        <input type="text" id="student-class" placeholder="Ví dụ: 8A1">
+      </div>
+      <div class="error-msg" id="login-error">Vui lòng nhập họ và tên trước khi bắt đầu!</div>
+      <button class="start-btn" onclick="startQuiz()">Bắt đầu làm đề 20 câu →</button>
+    </div>
+  </div>
+
+  <!-- Màn hình làm bài -->
+  <div class="card" id="quiz-card" style="display: none;">
+    <div class="status">Đang tải câu hỏi từ Google Sheets...</div>
+  </div>
+</div>
+
+<script>
+  const API_KEY = "AIzaSyBDDy6SotN7ZKBejHY5cRmBTd1MjsKMKCY";
+  const SHEET_ID = "1PNPH5dzLe6fhuWCt2nvRaffM2enJaohoWmHrGXIrfL8";
+  const SHEET_NAME = "Ngân hàng câu hỏi";
+  const QUESTIONS_PER_TEST = 20; // Số câu mỗi đề
+
+  let studentName = "";
+  let studentClass = "";
+  let allQuestions = [];
+  let quizQuestions = [];
+  let currentIndex = 0;
+  let isRetryMode = false;
+  let retryQuestion = null;
+  let seconds = 0;
+  let timerInterval = null;
+  let resultsLog = []; // Lưu kết quả từng câu trong đề 20 câu (tính theo lần trả lời đầu tiên)
+
+  function formatMath(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/\^(\d+)/g, '<sup>$1</sup>')
+      .replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>')
+      .replace(/!=/g, '≠')
+      .replace(/>=/g, '≥')
+      .replace(/<=/g, '≤')
+      .replace(/(\d+)\s*độ\b/g, '$1°');
+  }
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startQuiz() {
+    const nameInput = document.getElementById('student-name').value.trim();
+    const classInput = document.getElementById('student-class').value.trim();
+    const errEl = document.getElementById('login-error');
+
+    if (!nameInput) {
+      errEl.style.display = 'block';
+      document.getElementById('student-name').focus();
+      return;
+    }
+
+    errEl.style.display = 'none';
+    studentName = nameInput;
+    studentClass = classInput;
+
+    document.getElementById('student-tag').textContent = studentClass
+      ? `Học sinh: ${studentName} (${studentClass})`
+      : `Học sinh: ${studentName}`;
+
+    document.getElementById('login-card').style.display = 'none';
+    document.getElementById('quiz-card').style.display = 'block';
+
+    loadQuestions();
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    seconds = 0;
+    document.getElementById('timer').textContent = "00:00";
+    timerInterval = setInterval(() => {
+      seconds++;
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+
+  async function loadQuestions() {
+    const range = encodeURIComponent(`${SHEET_NAME}!A2:J150`);
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${range}?key=${API_KEY}`;
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      const rows = data.values || [];
+      if (rows.length === 0) throw new Error("Không tìm thấy dữ liệu trong bảng tính.");
+      allQuestions = rows.map(r => ({
+        id: (r[0] || "").trim(),
+        topic: r[1] || "Toán 8",
+        text: r[2] || "",
+        options: [r[3] || "", r[4] || "", r[5] || "", r[6] || ""],
+        correct: (r[7] || "").trim(),
+        explanation: r[8] || "Xem lại lý thuyết phần này nhé.",
+        similarId: (r[9] || "").trim()
+      })).filter(q => q.text !== "");
+
+      beginNewTest();
+    } catch (err) {
+      document.getElementById('quiz-card').innerHTML = `
+        <div class="status" style="color:#dc2626;">
+          <strong>Chưa tải được dữ liệu:</strong><br><br>${err.message}<br><br>
+          <small>Kiểm tra lại: đã bật quyền "Bất kỳ ai có đường liên kết" trên Google Sheets chưa.</small>
+        </div>`;
+    }
+  }
+
+  function beginNewTest() {
+    quizQuestions = shuffleArray(allQuestions).slice(0, Math.min(QUESTIONS_PER_TEST, allQuestions.length));
+    currentIndex = 0;
+    isRetryMode = false;
+    retryQuestion = null;
+    resultsLog = [];
+    startTimer();
+    renderQuestion(quizQuestions[0]);
+  }
+
+  function renderQuestion(q) {
+    const card = document.getElementById('quiz-card');
+    const badgeClass = isRetryMode ? "badge badge-retry" : "badge";
+    const badgeText = isRetryMode
+      ? "Bài tương tự (làm lại cho vững)"
+      : `Câu ${currentIndex + 1} / ${quizQuestions.length}`;
+
+    let optionsHtml = "";
+    q.options.forEach((opt, idx) => {
+      if (!opt) return;
+      const letter = ["A", "B", "C", "D"][idx];
+      const safeOpt = opt.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      optionsHtml += `<button class="option-btn" onclick="checkAnswer(this, '${letter}', '${safeOpt}')"><b>${letter}.</b> ${formatMath(opt)}</button>`;
+    });
+
+    card.innerHTML = `
+      <div class="meta">
+        <span class="${badgeClass}">${badgeText}</span>
+        <span>${q.id ? `[${q.id}] ` : ""}${q.topic}</span>
+      </div>
+      <div class="question-text">${formatMath(q.text)}</div>
+      <div class="options">${optionsHtml}</div>
+      <div class="feedback" id="feedback-box"></div>
+      <button class="next-btn" id="next-btn" onclick="goNext()">Tiếp tục →</button>
+    `;
+  }
+
+  function checkAnswer(btn, letter, optText) {
+    const q = isRetryMode ? retryQuestion : quizQuestions[currentIndex];
+    document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+    const isCorrect = q.correct.toUpperCase() === letter || q.correct.toLowerCase() === optText.toLowerCase();
+
+    // Chỉ ghi nhận điểm theo lần trả lời đầu tiên của câu hỏi chính trong đề 20 câu
+    if (!isRetryMode && resultsLog.length === currentIndex) {
+      resultsLog.push({
+        number: currentIndex + 1,
+        question: q.text,
+        chosen: `${letter}. ${optText}`,
+        correct: q.correct,
+        isCorrect: isCorrect
+      });
+    }
+
+    const feedback = document.getElementById('feedback-box');
+    const nextBtn = document.getElementById('next-btn');
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      feedback.className = "feedback show ok";
+      feedback.innerHTML = `<strong>Chính xác!</strong> ${formatMath(q.explanation)}`;
+      isRetryMode = false;
+      retryQuestion = null;
+      nextBtn.textContent = (currentIndex + 1 >= quizQuestions.length) ? "Xem điểm & kết quả →" : "Câu tiếp theo →";
+    } else {
+      btn.classList.add('wrong');
+      feedback.className = "feedback show err";
+      feedback.innerHTML = `<strong>Chưa đúng rồi!</strong><br>Giải thích: ${formatMath(q.explanation)}`;
+      const foundSimilar = allQuestions.find(item => item.id === q.similarId && q.similarId !== "");
+      if (foundSimilar && !isRetryMode) {
+        retryQuestion = foundSimilar;
+        isRetryMode = true;
+        nextBtn.textContent = "Làm 1 bài tương tự cho vững →";
+      } else {
+        retryQuestion = q;
+        isRetryMode = true;
+        nextBtn.textContent = "Thử lại câu này →";
+      }
+    }
+    nextBtn.classList.add('show');
+  }
+
+  function goNext() {
+    if (isRetryMode && retryQuestion) {
+      renderQuestion(retryQuestion);
+      return;
+    }
+    currentIndex++;
+    if (currentIndex >= quizQuestions.length) {
+      showResult();
+      return;
+    }
+    renderQuestion(quizQuestions[currentIndex]);
+  }
+
+  function showResult() {
+    clearInterval(timerInterval);
+    const total = quizQuestions.length;
+    const correctCount = resultsLog.filter(r => r.isCorrect).length;
+    const wrongCount = total - correctCount;
+    const score = ((correctCount / total) * 10).toFixed(1);
+    const timeText = document.getElementById('timer').textContent;
+
+    let reviewHtml = resultsLog.map(item => `
+      <div class="review-item ${item.isCorrect ? 'ok' : 'err'}">
+        <b>Câu ${item.number}:</b> ${formatMath(item.question)}<br>
+        <span>Bạn chọn: <b>${formatMath(item.chosen)}</b></span>
+        ${item.isCorrect ? ' ✅' : ` ❌ — Đáp án đúng: <b>${formatMath(item.correct)}</b>`}
+      </div>
+    `).join('');
+
+    document.getElementById('quiz-card').innerHTML = `
+      <div class="status">
+        <h2>Hoàn thành bài ôn tập!</h2>
+        <p style="margin-top:4px;">Học sinh: <b>${studentName}${studentClass ? ' - ' + studentClass : ''}</b></p>
+        <div class="score-circle">
+          <div class="score-number">${score}</div>
+          <div class="score-label">điểm / 10</div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item"><b>${correctCount}/${total}</b><span>Đúng lần đầu</span></div>
+          <div class="summary-item"><b>${wrongCount}</b><span>Cần ôn lại</span></div>
+          <div class="summary-item"><b>${timeText}</b><span>Thời gian</span></div>
+        </div>
+        <button class="retry-btn" onclick="beginNewTest()">Làm đề 20 câu ngẫu nhiên khác</button>
+        <div class="review-list">
+          <h3 style="margin-bottom:10px;">Chi tiết chấm bài</h3>
+          ${reviewHtml}
+        </div>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>
