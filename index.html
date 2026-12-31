@@ -162,7 +162,7 @@
   <div class="card" id="login-card">
     <div class="login-box">
       <h2>Đăng nhập vào bài ôn tập</h2>
-      <p>Mỗi đề gồm <b>20 câu hỏi ngẫu nhiên</b>. Vui lòng điền họ tên để bắt đầu!</p>
+      <p>Mỗi đề gồm <b>30 câu hỏi ngẫu nhiên</b>. Vui lòng điền họ tên để bắt đầu!</p>
       <div class="input-group">
         <label for="student-name">Họ và tên *</label>
         <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Minh Sơn">
@@ -172,7 +172,7 @@
         <input type="text" id="student-class" placeholder="Ví dụ: 8A1">
       </div>
       <div class="error-msg" id="login-error">Vui lòng nhập họ và tên trước khi bắt đầu!</div>
-      <button class="start-btn" onclick="startQuiz()">Bắt đầu làm đề 20 câu →</button>
+      <button class="start-btn" onclick="startQuiz()">Bắt đầu làm đề 30 câu →</button>
     </div>
   </div>
 
@@ -186,7 +186,7 @@
   const API_KEY = "AIzaSyBDDy6SotN7ZKBejHY5cRmBTd1MjsKMKCY";
   const SHEET_ID = "1PNPH5dzLe6fhuWCt2nvRaffM2enJaohoWmHrGXIrfL8";
   const SHEET_NAME = "Ngân hàng câu hỏi";
-  const QUESTIONS_PER_TEST = 20; // Số câu mỗi đề
+  const QUESTIONS_PER_TEST = 30; // Số câu mỗi đề
 
   let studentName = "";
   let studentClass = "";
@@ -197,7 +197,7 @@
   let retryQuestion = null;
   let seconds = 0;
   let timerInterval = null;
-  let resultsLog = []; // Lưu kết quả từng câu trong đề 20 câu (tính theo lần trả lời đầu tiên)
+  let resultsLog = []; // Lưu kết quả từng câu trong đề 30 câu (tính theo lần trả lời đầu tiên)
 
   function formatMath(str) {
     if (!str) return "";
@@ -328,7 +328,7 @@
 
     const isCorrect = q.correct.toUpperCase() === letter || q.correct.toLowerCase() === optText.toLowerCase();
 
-    // Chỉ ghi nhận điểm theo lần trả lời đầu tiên của câu hỏi chính trong đề 20 câu
+    // Chỉ ghi nhận điểm theo lần trả lời đầu tiên của câu hỏi chính trong đề 30 câu
     if (!isRetryMode && resultsLog.length === currentIndex) {
       resultsLog.push({
         number: currentIndex + 1,
@@ -409,7 +409,7 @@
           <div class="summary-item"><b>${wrongCount}</b><span>Cần ôn lại</span></div>
           <div class="summary-item"><b>${timeText}</b><span>Thời gian</span></div>
         </div>
-        <button class="retry-btn" onclick="beginNewTest()">Làm đề 20 câu ngẫu nhiên khác</button>
+        <button class="retry-btn" onclick="beginNewTest()">Làm đề 30 câu ngẫu nhiên khác</button>
         <div class="review-list">
           <h3 style="margin-bottom:10px;">Chi tiết chấm bài</h3>
           ${reviewHtml}
